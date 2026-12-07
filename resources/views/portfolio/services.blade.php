@@ -1,6 +1,22 @@
 @extends('layouts.public')
-@section('title', 'Services & Engineering Capabilities — Shahzad Labs')
-@section('meta_description', 'End-to-end web engineering services: Custom Laravel applications, SaaS platforms, high-performance REST APIs, database architecture, and security hardening.')
+@section('title', 'Services — SEO, WordPress, Web Design & Development | ShahzadLabs')
+@section('meta_title', 'Services — SEO, WordPress, Web Design & Development | ShahzadLabs')
+@section('meta_description', 'Explore ShahzadLabs services: Technical & On-Page SEO, WordPress Website Development, Modern Web Design & UI/UX, and Full-Stack Web Development.')
+
+@push('schema')
+@verbatim
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shahzadlabs.com" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://shahzadlabs.com/services" }
+    ]
+}
+</script>
+@endverbatim
+@endpush
 
 @section('content')
     {{-- Hero Header --}}
@@ -16,21 +32,114 @@
                 </div>
 
                 <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
-                    Custom Web Engineering &amp;
-                    <span class="bg-gradient-to-r from-brand-400 via-brand-500 to-accent-400 bg-clip-text text-transparent">
-                        Digital Solutions
+                    SEO, WordPress, UI/UX &amp;
+                    <span class="bg-gradient-to-r from-brand-400 via-sky-400 to-accent-400 bg-clip-text text-transparent">
+                        Full-Stack Web Services
                     </span>
                 </h1>
                 <p class="mt-4 text-base sm:text-lg text-surface-200/60 leading-relaxed">
-                    From early-stage MVPs to mature enterprise web applications, we partner with founders and engineering leaders to design, build, and scale resilient software.
+                    From ranking higher on Google and launching tailored WordPress business sites to designing modern interfaces and engineering full-stack web applications, ShahzadLabs delivers complete digital solutions.
                 </p>
             </div>
         </div>
     </section>
 
-    {{-- Services Bento Grid --}}
+    {{-- 4 Core Digital Service Pillars --}}
+    <section class="py-16 sm:py-24 border-b border-white/[0.08]">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8 space-y-12">
+            <div class="grid gap-8 lg:grid-cols-2">
+                {{-- 1. SEO Services --}}
+                <div id="seo-services" class="glass-card p-8 scroll-mt-24">
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <span class="inline-flex items-center gap-2 rounded-full bg-accent-500/10 border border-accent-500/30 px-3 py-1 text-xs font-semibold text-accent-300">01 &bull; Search Growth</span>
+                        <a href="{{ route('contact.index') }}" class="text-xs font-semibold text-accent-400 hover:text-accent-300">Request SEO Audit &rarr;</a>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold text-white">SEO Services</h2>
+                    <p class="mt-3 text-sm text-surface-200/65 leading-relaxed">
+                        Data-driven search engine optimization designed to improve crawlability, search visibility, and qualified organic traffic.
+                    </p>
+                    <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-xs text-surface-200/75">
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-accent-400">&#10003;</span> Keyword Research</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-accent-400">&#10003;</span> Competitor Analysis</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-accent-400">&#10003;</span> On-Page SEO</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-accent-400">&#10003;</span> Technical SEO</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-accent-400">&#10003;</span> Local SEO</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-accent-400">&#10003;</span> Content SEO</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05] sm:col-span-2"><span class="text-accent-400">&#10003;</span> Comprehensive SEO Audits &amp; Core Web Vitals</li>
+                    </ul>
+                </div>
+
+                {{-- 2. WordPress Services --}}
+                <div id="wordpress-services" class="glass-card p-8 scroll-mt-24">
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <span class="inline-flex items-center gap-2 rounded-full bg-brand-500/10 border border-brand-500/30 px-3 py-1 text-xs font-semibold text-brand-300">02 &bull; CMS &amp; Business</span>
+                        <a href="{{ route('contact.index') }}" class="text-xs font-semibold text-brand-400 hover:text-brand-300">Start WordPress Build &rarr;</a>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold text-white">WordPress Services</h2>
+                    <p class="mt-3 text-sm text-surface-200/65 leading-relaxed">
+                        Fast, secure, and easy-to-manage WordPress websites tailored for businesses, agencies, and service providers.
+                    </p>
+                    <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-xs text-surface-200/75">
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-brand-400">&#10003;</span> WordPress Website Development</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-brand-400">&#10003;</span> Business Websites</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-brand-400">&#10003;</span> Theme Customization</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-brand-400">&#10003;</span> Plugin Management</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-brand-400">&#10003;</span> Website Maintenance</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-brand-400">&#10003;</span> WordPress SEO Optimization</li>
+                    </ul>
+                </div>
+
+                {{-- 3. Web Design & UI/UX --}}
+                <div id="design-services" class="glass-card p-8 scroll-mt-24">
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <span class="inline-flex items-center gap-2 rounded-full bg-sky-500/10 border border-sky-500/30 px-3 py-1 text-xs font-semibold text-sky-300">03 &bull; Design &amp; Experience</span>
+                        <a href="{{ route('contact.index') }}" class="text-xs font-semibold text-sky-400 hover:text-sky-300">Discuss UI/UX &rarr;</a>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold text-white">Web Design &amp; UI/UX</h2>
+                    <p class="mt-3 text-sm text-surface-200/65 leading-relaxed">
+                        Clean, accessible, mobile-first interfaces designed to build trust and guide visitors smoothly toward conversion.
+                    </p>
+                    <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-xs text-surface-200/75">
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-sky-400">&#10003;</span> Modern Website Design</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-sky-400">&#10003;</span> Responsive Web Design</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-sky-400">&#10003;</span> Landing Page Design</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-sky-400">&#10003;</span> UI/UX Design</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-sky-400">&#10003;</span> Website Redesign</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-sky-400">&#10003;</span> User Experience Optimization</li>
+                    </ul>
+                </div>
+
+                {{-- 4. Web Development --}}
+                <div id="webdev-services" class="glass-card p-8 scroll-mt-24">
+                    <div class="flex items-center justify-between gap-4 mb-5">
+                        <span class="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 border border-indigo-500/30 px-3 py-1 text-xs font-semibold text-indigo-300">04 &bull; Engineering</span>
+                        <a href="{{ route('contact.index') }}" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300">Request Tech Quote &rarr;</a>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold text-white">Web Development</h2>
+                    <p class="mt-3 text-sm text-surface-200/65 leading-relaxed">
+                        Reliable, scalable software engineering from responsive frontends to secure Laravel backends, databases, and APIs.
+                    </p>
+                    <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-xs text-surface-200/75">
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-indigo-400">&#10003;</span> Frontend Development</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-indigo-400">&#10003;</span> Backend Development</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-indigo-400">&#10003;</span> Full-Stack Development</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-indigo-400">&#10003;</span> Database Development</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-indigo-400">&#10003;</span> API Integration</li>
+                        <li class="flex items-center gap-2 rounded-lg bg-white/[0.03] px-3 py-2 border border-white/[0.05]"><span class="text-indigo-400">&#10003;</span> Website Deployment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Specialized Engineering Capabilities (Preserved Bento Grid) --}}
     <section class="py-16 sm:py-24">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-semibold uppercase tracking-wider text-brand-400">Specialized Capabilities</span>
+                <h2 class="mt-2 font-display text-3xl font-bold text-white">Engineering &amp; Technical Solutions</h2>
+                <p class="mt-3 text-sm text-surface-200/50">Dedicated architecture, API, database, security, and maintenance capabilities.</p>
+            </div>
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 
                 {{-- Service 1 --}}

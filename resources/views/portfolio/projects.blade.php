@@ -1,6 +1,22 @@
 @extends('layouts.public')
-@section('title', 'Portfolio Projects — Shahzad Labs')
-@section('meta_description', 'Explore production-ready Laravel web applications, full-stack platforms, SaaS dashboards, and modern APIs crafted by Shahzad Labs.')
+@section('title', 'Portfolio Projects & Case Studies | ShahzadLabs')
+@section('meta_title', 'Portfolio Projects & Case Studies | ShahzadLabs')
+@section('meta_description', 'Explore ShahzadLabs portfolio of web applications, SaaS platforms, and digital solutions built with Laravel, PHP, MySQL, modern UI/UX, and SEO best practices.')
+
+@push('schema')
+@verbatim
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shahzadlabs.com" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://shahzadlabs.com/projects" }
+    ]
+}
+</script>
+@endverbatim
+@endpush
 
 @section('content')
     {{-- Hero Header --}}
@@ -120,7 +136,8 @@
                     <article class="glass-card group flex flex-col overflow-hidden hover:border-brand-500/40 transition-all duration-300 hover:-translate-y-1">
                         {{-- Project Thumbnail with Real Image --}}
                         <a href="{{ route('projects.show', $project->slug) }}" class="relative aspect-[16/10] overflow-hidden bg-surface-900 block">
-                            <img src="{{ $project->image_url }}" alt="{{ $project->title }}"
+                            <img src="{{ $project->image_url }}" alt="{{ $project->title }} — ShahzadLabs project preview"
+                                 loading="lazy"
                                  onerror="this.onerror=null;this.src='{{ asset('images/project-placeholder.svg') }}';"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             

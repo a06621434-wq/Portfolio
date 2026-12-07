@@ -1,7 +1,7 @@
 @extends('layouts.public')
-@section('title', 'ShahzadLabs')
-@section('meta_title', 'ShahzadLabs')
-@section('meta_description', 'ShahzadLabs is a premier web engineering studio specializing in Laravel, PHP, MySQL, and modern JavaScript. We build high-performance web applications and scalable SaaS platforms.')
+@section('title', 'ShahzadLabs | SEO Expert, WordPress Expert & Web Developer')
+@section('meta_title', 'ShahzadLabs | SEO Expert, WordPress Expert & Web Developer')
+@section('meta_description', 'ShahzadLabs helps businesses build high-converting websites, improve Google search visibility, and scale online through SEO, WordPress, Web Design, UI/UX, and Full-Stack Web Development.')
 
 @section('content')
     {{-- ═══════════════════════════════════════════════════════════
@@ -24,49 +24,57 @@
                     
                     {{-- Status Badge (Aligned Left) --}}
                     <div class="mb-5 animate-fade-in self-start">
-                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/30 text-xs font-semibold text-accent-400 shadow-sm backdrop-blur-md">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/30 text-xs font-semibold text-accent-300 shadow-sm backdrop-blur-md">
                             <span class="status-dot"></span>
-                            <span>Available for Full-Stack &amp; Web Engineering Projects</span>
+                            <span>ShahzadLabs &bull; Available for SEO, WordPress, UI/UX &amp; Web Projects</span>
                         </div>
                     </div>
 
-                    {{-- Main Title / Brand Name (H1) --}}
-                    <h1 class="font-display text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-white leading-tight animate-slide-up" style="animation-delay: 0.1s;">
-                        Shahzad<span class="text-brand-400">Labs</span>
+                    {{-- Main Title (H1) --}}
+                    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] animate-slide-up" style="animation-delay: 0.1s;">
+                        Building Digital Experiences That
+                        <span class="bg-gradient-to-r from-brand-400 via-sky-400 to-accent-400 bg-clip-text text-transparent">
+                            Grow Businesses.
+                        </span>
                     </h1>
 
-                    {{-- Professional Role / Studio Title (H2) in Brand Gradient --}}
-                    <h2 class="mt-2 text-lg sm:text-xl md:text-2xl font-bold tracking-tight bg-gradient-to-r from-brand-400 via-indigo-300 to-accent-400 bg-clip-text text-transparent animate-slide-up" style="animation-delay: 0.2s;">
-                        Full-Stack Web Engineering &amp; Cloud Solutions Studio
+                    {{-- Professional Positioning (H2) --}}
+                    <h2 class="mt-3 text-base sm:text-lg md:text-xl font-semibold tracking-tight text-surface-200/90 animate-slide-up" style="animation-delay: 0.2s;">
+                        SEO Expert &bull; WordPress Expert &bull; Web &amp; UI/UX Designer &bull; Full-Stack Web Developer
                     </h2>
 
-                    {{-- Specialization Pill / Project Theme Sub-headline --}}
+                    {{-- Specialization Pill --}}
                     <div class="mt-3.5 inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-brand-300 bg-brand-500/10 border border-brand-500/25 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl self-start backdrop-blur-sm animate-slide-up" style="animation-delay: 0.3s;">
-                        <svg class="w-4 h-4 text-brand-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <svg class="w-4 h-4 text-accent-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
                         </svg>
-                        <span>Building Scalable Web Applications • High-Performance SaaS • Custom APIs</span>
+                        <span>Technical &amp; On-Page SEO • WordPress • UI/UX Design • Laravel &amp; Full-Stack</span>
                     </div>
 
-                    {{-- Bio Quote Text Aligned with Project Scope --}}
-                    <p class="mt-5 max-w-xl text-sm sm:text-base md:text-lg text-surface-200/70 leading-relaxed font-normal animate-slide-up" style="animation-delay: 0.4s;">
-                        &ldquo;We architect and build modern, resilient, and user-focused digital solutions using PHP, Laravel, MySQL, JavaScript (ES6+), RESTful APIs, and scalable cloud architectures.&rdquo;
+                    {{-- Introduction Text --}}
+                    <p class="mt-5 max-w-xl text-sm sm:text-base md:text-lg text-surface-200/75 leading-relaxed font-normal animate-slide-up" style="animation-delay: 0.4s;">
+                        I help businesses build fast, modern websites, improve their Google search visibility, optimize their online presence, and deliver intuitive digital experiences engineered for measurable growth.
                     </p>
 
-                    {{-- Action Buttons (CTAs) in Clean Horizontal Flex Row --}}
+                    {{-- Action Buttons (CTAs) --}}
                     <div class="mt-7 flex flex-row flex-wrap items-center gap-3.5 sm:gap-4 animate-slide-up" style="animation-delay: 0.5s;">
-                        {{-- Button 1 (Primary Solid): Explore Projects Portfolio --}}
-                        <a href="#projects" class="btn-primary group !py-3 sm:!py-3.5 !px-6 sm:!px-7 !text-xs sm:!text-sm flex items-center gap-2 shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40">
-                            <span>Explore Projects Portfolio</span>
+                        {{-- Button 1 (Primary Solid): Explore Services --}}
+                        <a href="{{ route('services.index') }}" class="btn-primary group !py-3 sm:!py-3.5 !px-6 sm:!px-7 !text-xs sm:!text-sm flex items-center gap-2 shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40">
+                            <span>Explore Services</span>
                             <span class="text-base leading-none font-sans group-hover:translate-x-0.5 transition-transform">&nearr;</span>
                         </a>
 
-                        {{-- Button 2 (Secondary Outlined): Let's Work Together / Consultation --}}
-                        <a href="#contact" class="btn-outline !py-3 sm:!py-3.5 !px-6 sm:!px-7 !text-xs sm:!text-sm flex items-center gap-2">
+                        {{-- Button 2 (Secondary Outlined): View Projects --}}
+                        <a href="#projects" class="btn-outline !py-3 sm:!py-3.5 !px-6 sm:!px-7 !text-xs sm:!text-sm flex items-center gap-2">
                             <svg class="w-4 h-4 text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 7.125C2.25 6.504 2.754 6 3.375 6h6c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-6A1.125 1.125 0 012.25 11.625v-4.5zM14.625 6A1.125 1.125 0 0013.5 7.125v10.5c0 .621.504 1.125 1.125 1.125h6c.621 0 1.125-.504 1.125-1.125V7.125C21.75 6.504 21.246 6 20.625 6h-6z"/>
                             </svg>
-                            <span>Let&rsquo;s Work Together</span>
+                            <span>View Projects</span>
+                        </a>
+
+                        {{-- Button 3 (Ghost Link): Let's Work Together --}}
+                        <a href="#contact" class="px-3 py-2 text-xs sm:text-sm font-semibold text-surface-200/80 hover:text-accent-300 transition-colors">
+                            Let&rsquo;s Work Together &rarr;
                         </a>
                     </div>
 
@@ -115,16 +123,16 @@
                             </div>
                         </div>
 
-                        {{-- Floating Tech Badge 1 (Bottom-Left): PHP & Laravel --}}
+                        {{-- Floating Tech Badge 1 (Bottom-Left): SEO & WordPress --}}
                         <div class="absolute bottom-2 -left-2 sm:bottom-4 sm:-left-3 inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-surface-950/95 backdrop-blur-xl border border-brand-500/40 text-[11px] sm:text-xs font-semibold text-brand-300 shadow-2xl z-10">
-                            <span class="w-2 h-2 rounded-full bg-red-400"></span>
-                            <span>PHP &amp; Laravel</span>
+                            <span class="w-2 h-2 rounded-full bg-accent-400"></span>
+                            <span>SEO &amp; WordPress</span>
                         </div>
 
-                        {{-- Floating Tech Badge 2 (Bottom-Right): MySQL & APIs --}}
+                        {{-- Floating Tech Badge 2 (Bottom-Right): UI/UX & Full-Stack --}}
                         <div class="absolute bottom-2 -right-2 sm:bottom-4 sm:-right-3 inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-surface-950/95 backdrop-blur-xl border border-accent-500/40 text-[11px] sm:text-xs font-semibold text-accent-300 shadow-2xl z-10">
-                            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                            <span>MySQL &amp; APIs</span>
+                            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+                            <span>UI/UX &amp; Full-Stack</span>
                         </div>
 
                     </div>
@@ -177,6 +185,59 @@
     </section>
 
     {{-- ═══════════════════════════════════════════════════════════
+         ABOUT ME SECTION
+    ═══════════════════════════════════════════════════════════ --}}
+    <section id="about" class="relative py-20 sm:py-28 border-b border-white/[0.08]">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="grid gap-12 lg:grid-cols-12 items-start">
+                <div class="lg:col-span-5 reveal">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-brand-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-400 ring-1 ring-inset ring-brand-500/20">
+                        About Me
+                    </span>
+                    <h2 class="mt-3 section-heading">Strategy, Design &amp; Engineering Combined</h2>
+                    <p class="mt-4 text-sm sm:text-base text-surface-200/70 leading-relaxed">
+                        Behind <strong class="text-white">ShahzadLabs</strong> is a multidisciplinary digital solutions builder focused on connecting clean visual design, reliable full-stack engineering, WordPress flexibility, and search engine visibility.
+                    </p>
+                    <p class="mt-4 text-sm sm:text-base text-surface-200/65 leading-relaxed">
+                        My goal is simple: build websites and web applications that look sharp, load fast, rank effectively on Google, and turn visitors into customers.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="{{ route('services.index') }}" class="btn-primary !py-2.5 !px-5 !text-xs">Explore My Services &rarr;</a>
+                        <a href="{{ route('contact.index') }}" class="btn-outline !py-2.5 !px-5 !text-xs">Start a Conversation</a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid gap-5 sm:grid-cols-2 reveal">
+                    <div class="glass-card p-6">
+                        <h3 class="font-display text-base font-bold text-white mb-2">Core Digital Skills</h3>
+                        <p class="text-xs sm:text-sm text-surface-200/60 leading-relaxed">
+                            Technical &amp; On-Page SEO, WordPress website development, responsive Web Design, UI/UX prototyping, and Full-Stack development with Laravel, PHP, MySQL, and JavaScript.
+                        </p>
+                    </div>
+                    <div class="glass-card p-6">
+                        <h3 class="font-display text-base font-bold text-white mb-2">Problem-Solving Approach</h3>
+                        <p class="text-xs sm:text-sm text-surface-200/60 leading-relaxed">
+                            Every project starts with understanding business goals and user intent, followed by structured information architecture, clean interface design, and performance-tested code.
+                        </p>
+                    </div>
+                    <div class="glass-card p-6">
+                        <h3 class="font-display text-base font-bold text-white mb-2">Technology Interests</h3>
+                        <p class="text-xs sm:text-sm text-surface-200/60 leading-relaxed">
+                            Passionate about Core Web Vitals optimization, search-friendly architecture, scalable SaaS workflows, WordPress speed tuning, and intuitive user interfaces.
+                        </p>
+                    </div>
+                    <div class="glass-card p-6">
+                        <h3 class="font-display text-base font-bold text-white mb-2">Professional Goals</h3>
+                        <p class="text-xs sm:text-sm text-surface-200/60 leading-relaxed">
+                            Partnering with growing businesses and founders to strengthen their digital presence through maintainable software, clear UX, and sustainable organic search growth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════════════════
          FEATURED PROJECTS SHOWCASE (WITH REAL IMAGES)
     ═══════════════════════════════════════════════════════════ --}}
     <section id="projects" class="relative py-24 sm:py-32">
@@ -213,7 +274,8 @@
                 <article data-category="{{ $project->category }}" class="glass-card group flex flex-col overflow-hidden hover:border-brand-500/40 transition-all duration-300 hover:-translate-y-1 reveal">
                     {{-- Real Project Thumbnail Image --}}
                     <a href="{{ route('projects.show', $project->slug) }}" class="relative aspect-[16/10] overflow-hidden bg-surface-900 block">
-                        <img src="{{ $project->image_url }}" alt="{{ $project->title }}"
+                        <img src="{{ $project->image_url }}" alt="{{ $project->title }} — ShahzadLabs project preview"
+                             loading="lazy"
                              onerror="this.onerror=null;this.src='{{ asset('images/project-placeholder.svg') }}';"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         
@@ -383,38 +445,89 @@
     </section>
 
     {{-- ═══════════════════════════════════════════════════════════
-         SERVICES SUMMARY (Bento Grid)
+         SERVICES SUMMARY (4 CORE DIGITAL PILLARS)
     ═══════════════════════════════════════════════════════════ --}}
     <section id="services" class="relative py-24 sm:py-32 border-t border-white/[0.08]">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 reveal">
                 <div>
                     <span class="inline-flex items-center gap-2 rounded-full bg-brand-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-400 ring-1 ring-inset ring-brand-500/20">
-                        Capabilities
+                        Services &amp; Solutions
                     </span>
-                    <h2 class="mt-3 section-heading">What We Deliver</h2>
-                    <p class="section-subheading">End-to-end web engineering capabilities designed for performance and scale.</p>
+                    <h2 class="mt-3 section-heading">How I Help Businesses Grow</h2>
+                    <p class="section-subheading">End-to-end SEO, WordPress, Web Design, UI/UX, and Full-Stack Development tailored to your business goals.</p>
                 </div>
                 <a href="{{ route('services.index') }}" class="btn-outline !py-2.5 !px-4 !text-xs self-start sm:self-auto flex items-center gap-2 shrink-0">
-                    <span>View All Services &amp; Workflow &rarr;</span>
+                    <span>Explore All Services &rarr;</span>
                 </a>
             </div>
 
-            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="h-10 w-10 rounded-xl bg-accent-500/15 text-accent-400 flex items-center justify-center font-bold mb-4">01</div>
+                        <h3 class="font-display text-lg font-bold text-white">SEO Services</h3>
+                        <p class="mt-2 text-xs sm:text-sm text-surface-200/60 leading-relaxed">Keyword research, competitor analysis, technical &amp; on-page SEO, local SEO, and full site audits to boost Google rankings.</p>
+                    </div>
+                    <a href="{{ route('services.index') }}#seo-services" class="mt-5 text-xs font-semibold text-accent-400 hover:text-accent-300">View SEO Scope &rarr;</a>
+                </div>
+                <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="h-10 w-10 rounded-xl bg-brand-500/15 text-brand-400 flex items-center justify-center font-bold mb-4">02</div>
+                        <h3 class="font-display text-lg font-bold text-white">WordPress Services</h3>
+                        <p class="mt-2 text-xs sm:text-sm text-surface-200/60 leading-relaxed">Business websites, custom themes, plugin management, ongoing maintenance, and WordPress SEO optimization.</p>
+                    </div>
+                    <a href="{{ route('services.index') }}#wordpress-services" class="mt-5 text-xs font-semibold text-brand-400 hover:text-brand-300">View WordPress Scope &rarr;</a>
+                </div>
+                <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="h-10 w-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center font-bold mb-4">03</div>
+                        <h3 class="font-display text-lg font-bold text-white">Web Design &amp; UI/UX</h3>
+                        <p class="mt-2 text-xs sm:text-sm text-surface-200/60 leading-relaxed">Modern responsive layouts, high-converting landing pages, website redesigns, and user experience optimization.</p>
+                    </div>
+                    <a href="{{ route('services.index') }}#design-services" class="mt-5 text-xs font-semibold text-sky-400 hover:text-sky-300">View Design Scope &rarr;</a>
+                </div>
+                <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="h-10 w-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center font-bold mb-4">04</div>
+                        <h3 class="font-display text-lg font-bold text-white">Web Development</h3>
+                        <p class="mt-2 text-xs sm:text-sm text-surface-200/60 leading-relaxed">Frontend, backend, full-stack Laravel platforms, MySQL databases, API integrations, and production deployment.</p>
+                    </div>
+                    <a href="{{ route('services.index') }}#webdev-services" class="mt-5 text-xs font-semibold text-indigo-400 hover:text-indigo-300">View Dev Scope &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ═══════════════════════════════════════════════════════════
+         WHY WORK WITH ME
+    ═══════════════════════════════════════════════════════════ --}}
+    <section id="why-work-with-me" class="relative py-20 sm:py-24 border-t border-white/[0.08] bg-surface-900/40">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="inline-flex items-center gap-2 rounded-full bg-accent-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-accent-400 ring-1 ring-inset ring-accent-500/20">
+                    Why Work With Me
+                </span>
+                <h2 class="mt-3 section-heading">Built for Visibility, Speed &amp; Clarity</h2>
+                <p class="section-subheading mx-auto">Combining design, development, and SEO under one roof so your website works as a cohesive growth engine.</p>
+            </div>
+
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 reveal">
                 <div class="glass-card p-6">
-                    <div class="h-10 w-10 rounded-xl bg-brand-500/15 text-brand-400 flex items-center justify-center font-bold mb-4">01</div>
-                    <h3 class="font-display text-lg font-bold text-white">Custom Web Applications</h3>
-                    <p class="mt-2 text-xs sm:text-sm text-surface-200/50 leading-relaxed">Full-stack Laravel platforms, SaaS architectures, and internal portals tailored to business logic.</p>
+                    <h3 class="font-display text-base font-bold text-white">SEO-First Foundation</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-surface-200/60 leading-relaxed">Clean semantic HTML, structured schema, fast loading, and crawlable architecture baked in from day one.</p>
                 </div>
                 <div class="glass-card p-6">
-                    <div class="h-10 w-10 rounded-xl bg-accent-500/15 text-accent-400 flex items-center justify-center font-bold mb-4">02</div>
-                    <h3 class="font-display text-lg font-bold text-white">RESTful API Design</h3>
-                    <p class="mt-2 text-xs sm:text-sm text-surface-200/50 leading-relaxed">High-performance endpoints, Sanctum tokens, rate limiting, and comprehensive Swagger documentation.</p>
+                    <h3 class="font-display text-base font-bold text-white">Conversion-Focused UI/UX</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-surface-200/60 leading-relaxed">Clear visual hierarchy, responsive mobile-first layouts, and intuitive user journeys that encourage action.</p>
                 </div>
                 <div class="glass-card p-6">
-                    <div class="h-10 w-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center font-bold mb-4">03</div>
-                    <h3 class="font-display text-lg font-bold text-white">Database Optimization</h3>
-                    <p class="mt-2 text-xs sm:text-sm text-surface-200/50 leading-relaxed">MySQL schema design, indexing, elimination of N+1 queries, and automated backup strategies.</p>
+                    <h3 class="font-display text-base font-bold text-white">Right Tool for the Job</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-surface-200/60 leading-relaxed">Whether you need a flexible WordPress business site or a custom Laravel SaaS platform, you get a tailored fit.</p>
+                </div>
+                <div class="glass-card p-6">
+                    <h3 class="font-display text-base font-bold text-white">Direct Collaboration</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-surface-200/60 leading-relaxed">Transparent communication, practical recommendations, and dependable post-launch support without agency handoffs.</p>
                 </div>
             </div>
         </div>

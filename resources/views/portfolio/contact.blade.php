@@ -1,6 +1,22 @@
 @extends('layouts.public')
-@section('title', 'Contact Us & Hire — Shahzad Labs')
-@section('meta_description', 'Get in touch with the Shahzad Labs engineering team. Request a quote or discuss your next Laravel, MySQL, or full-stack web project.')
+@section('title', 'Contact ShahzadLabs — SEO, WordPress, UI/UX & Web Development')
+@section('meta_title', 'Contact ShahzadLabs — SEO, WordPress, UI/UX & Web Development')
+@section('meta_description', 'Get in touch with ShahzadLabs to discuss SEO, WordPress development, UI/UX web design, or custom full-stack web applications.')
+
+@push('schema')
+@verbatim
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shahzadlabs.com" },
+        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://shahzadlabs.com/contact" }
+    ]
+}
+</script>
+@endverbatim
+@endpush
 
 @section('content')
     {{-- Hero Header --}}

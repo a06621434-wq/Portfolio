@@ -1,6 +1,22 @@
 @extends('layouts.public')
-@section('title', 'Tech Stack & Engineering Skills — Shahzad Labs')
-@section('meta_description', 'Discover our core technical competencies: Laravel, PHP 8+, MySQL, JavaScript ES6+, Tailwind CSS, and scalable cloud architecture.')
+@section('title', 'Skills & Capabilities — SEO, WordPress, UI/UX & Full-Stack | ShahzadLabs')
+@section('meta_title', 'Skills & Capabilities — SEO, WordPress, UI/UX & Full-Stack | ShahzadLabs')
+@section('meta_description', 'Explore ShahzadLabs digital skills across Technical SEO, WordPress Development, Web Design & UI/UX, and Full-Stack Web Engineering.')
+
+@push('schema')
+@verbatim
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shahzadlabs.com" },
+        { "@type": "ListItem", "position": 2, "name": "Skills", "item": "https://shahzadlabs.com/skills" }
+    ]
+}
+</script>
+@endverbatim
+@endpush
 
 @section('content')
     {{-- Hero Header --}}
@@ -26,6 +42,34 @@
                 <p class="mt-4 text-base sm:text-lg text-surface-200/60 leading-relaxed">
                     We select our technical stack deliberately. Every language, database, framework, and tool is chosen for reliability, developer ergonomics, security, and long-term maintainability.
                 </p>
+            </div>
+        </div>
+    </section>
+
+    {{-- Core Digital Disciplines --}}
+    <section class="py-12 border-b border-white/[0.08] bg-surface-900/30">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="glass-card p-6">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-accent-400 mb-2">SEO &amp; Growth</div>
+                    <h2 class="font-display text-base font-bold text-white">Search Engine Optimization</h2>
+                    <p class="mt-2 text-xs text-surface-200/60 leading-relaxed">Keyword research, competitor analysis, technical &amp; on-page SEO, local SEO, schema markup, and site audits.</p>
+                </div>
+                <div class="glass-card p-6">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-brand-400 mb-2">WordPress CMS</div>
+                    <h2 class="font-display text-base font-bold text-white">WordPress Development</h2>
+                    <p class="mt-2 text-xs text-surface-200/60 leading-relaxed">Business websites, theme customization, plugin management, speed tuning, maintenance, and WordPress SEO.</p>
+                </div>
+                <div class="glass-card p-6">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">Design &amp; UX</div>
+                    <h2 class="font-display text-base font-bold text-white">Web Design &amp; UI/UX</h2>
+                    <p class="mt-2 text-xs text-surface-200/60 leading-relaxed">Modern responsive layouts, landing pages, website redesigns, accessible navigation, and user experience optimization.</p>
+                </div>
+                <div class="glass-card p-6">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2">Engineering</div>
+                    <h2 class="font-display text-base font-bold text-white">Full-Stack Development</h2>
+                    <p class="mt-2 text-xs text-surface-200/60 leading-relaxed">Frontend &amp; backend engineering with Laravel, PHP, MySQL, JavaScript, REST APIs, and production deployment.</p>
+                </div>
             </div>
         </div>
     </section>

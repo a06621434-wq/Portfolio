@@ -6,12 +6,13 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     {{-- Dynamic SEO Tags --}}
-    <title>@yield('title', 'ShahzadLabs')</title>
-    <meta name="title" content="@yield('meta_title', 'ShahzadLabs')">
+    <title>@yield('title', 'ShahzadLabs | SEO Expert, WordPress Expert & Web Developer')</title>
+    <meta name="title" content="@yield('meta_title', 'ShahzadLabs | SEO Expert, WordPress Expert & Web Developer')">
     <meta name="application-name" content="ShahzadLabs">
-    <meta name="description" content="@yield('meta_description', 'ShahzadLabs is a premier web engineering studio specializing in Laravel, PHP, MySQL, and modern JavaScript. We build high-performance web applications and scalable SaaS platforms.')">
-    <link rel="canonical" href="{{ url()->current() }}">
-    <meta name="robots" content="index, follow">
+    <meta name="author" content="Shahzad Ali — ShahzadLabs">
+    <meta name="description" content="@yield('meta_description', 'ShahzadLabs helps businesses build high-converting websites, improve Google visibility, and launch scalable web applications through SEO, WordPress, Web Design, UI/UX, and Full-Stack Development.')">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
+    <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')">
 
     {{-- Favicons --}}
     <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}">
@@ -23,26 +24,60 @@
     @endif
 
     {{-- OpenGraph Tags --}}
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('title', 'ShahzadLabs')">
-    <meta property="og:description" content="@yield('meta_description', 'Specializing in Laravel, PHP, MySQL, and modern JavaScript.')">
+    <meta property="og:title" content="@yield('meta_title', 'ShahzadLabs | SEO Expert, WordPress Expert & Web Developer')">
+    <meta property="og:description" content="@yield('meta_description', 'ShahzadLabs helps businesses build high-converting websites, improve Google visibility, and launch scalable web applications through SEO, WordPress, Web Design, UI/UX, and Full-Stack Development.')">
     <meta property="og:site_name" content="ShahzadLabs">
+    <meta property="og:image" content="@yield('og_image', $siteSettings['hero_image_url'] ?? asset('images/shahzad-ali.png'))">
 
-    {{-- Structured Data --}}
+    {{-- Twitter Card Metadata --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('meta_title', 'ShahzadLabs | SEO Expert, WordPress Expert & Web Developer')">
+    <meta name="twitter:description" content="@yield('meta_description', 'SEO, WordPress, Web Design, UI/UX & Full-Stack Web Development by ShahzadLabs.')">
+    <meta name="twitter:image" content="@yield('og_image', $siteSettings['hero_image_url'] ?? asset('images/shahzad-ali.png'))">
+
+    {{-- Structured Data (Schema.org) --}}
     @verbatim
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": ["ProfessionalService", "Organization"],
-        "name": "ShahzadLabs",
-        "url": "https://shahzadlabs.com",
-        "email": "alikhore12@gmail.com",
-        "description": "Professional web development studio specializing in Laravel, PHP, MySQL, and modern JavaScript.",
-        "knowsAbout": ["Laravel", "PHP", "MySQL", "JavaScript", "Web Development", "SaaS"]
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://shahzadlabs.com/#website",
+                "name": "ShahzadLabs",
+                "url": "https://shahzadlabs.com",
+                "description": "Digital solutions and portfolio of ShahzadLabs — SEO Expert, WordPress Expert, Web Designer, UI/UX Designer, and Full-Stack Web Developer."
+            },
+            {
+                "@type": ["Person", "ProfessionalService"],
+                "@id": "https://shahzadlabs.com/#person",
+                "name": "ShahzadLabs",
+                "alternateName": "Shahzad Ali",
+                "url": "https://shahzadlabs.com",
+                "email": "alikhore12@gmail.com",
+                "jobTitle": "SEO Expert, WordPress Expert, Web Designer & Full-Stack Web Developer",
+                "description": "Helping businesses build modern websites, improve Google search visibility, optimize online presence, and engineer scalable digital experiences.",
+                "knowsAbout": [
+                    "Search Engine Optimization (SEO)",
+                    "Technical SEO",
+                    "On-Page SEO",
+                    "WordPress Development",
+                    "Web Design",
+                    "UI/UX Design",
+                    "Full-Stack Web Development",
+                    "Laravel",
+                    "PHP",
+                    "MySQL",
+                    "JavaScript"
+                ]
+            }
+        ]
     }
     </script>
     @endverbatim
+    @stack('schema')
 
     {{-- Google Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,10 +105,18 @@
             </a>
 
             {{-- Desktop Navigation (Separate Dedicated Pages) --}}
-            <div class="hidden md:flex items-center gap-1">
+            <div class="hidden md:flex items-center gap-1" role="navigation" aria-label="Main navigation">
                 <a href="{{ route('home') }}"
                    class="px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 {{ request()->routeIs('home') ? 'text-white bg-white/[0.08] shadow-sm' : 'text-surface-200/70 hover:text-white hover:bg-white/[0.04]' }}">
                     Overview
+                </a>
+                <a href="{{ route('home') }}#about"
+                   class="px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 text-surface-200/70 hover:text-white hover:bg-white/[0.04]">
+                    About
+                </a>
+                <a href="{{ route('services.index') }}"
+                   class="px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 {{ request()->routeIs('services.*') ? 'text-white bg-white/[0.08] shadow-sm' : 'text-surface-200/70 hover:text-white hover:bg-white/[0.04]' }}">
+                    Services
                 </a>
                 <a href="{{ route('projects.index') }}"
                    class="px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 {{ request()->routeIs('projects.*') ? 'text-white bg-white/[0.08] shadow-sm' : 'text-surface-200/70 hover:text-white hover:bg-white/[0.04]' }}">
@@ -81,11 +124,7 @@
                 </a>
                 <a href="{{ route('skills.index') }}"
                    class="px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 {{ request()->routeIs('skills.*') ? 'text-white bg-white/[0.08] shadow-sm' : 'text-surface-200/70 hover:text-white hover:bg-white/[0.04]' }}">
-                    Tech Stack
-                </a>
-                <a href="{{ route('services.index') }}"
-                   class="px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 {{ request()->routeIs('services.*') ? 'text-white bg-white/[0.08] shadow-sm' : 'text-surface-200/70 hover:text-white hover:bg-white/[0.04]' }}">
-                    Services
+                    Skills
                 </a>
                 <a href="{{ route('contact.index') }}"
                    class="px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 {{ request()->routeIs('contact.*') ? 'text-white bg-white/[0.08] shadow-sm' : 'text-surface-200/70 hover:text-white hover:bg-white/[0.04]' }}">
@@ -119,9 +158,10 @@
             <div class="flex flex-col gap-2 p-6 pt-20">
                 <div class="text-[10px] uppercase font-semibold text-surface-200/40 px-3 mb-1">Navigation</div>
                 <a href="{{ route('home') }}" class="px-4 py-3 text-sm font-medium rounded-xl transition-all {{ request()->routeIs('home') ? 'bg-brand-500/15 text-brand-400 font-bold' : 'text-surface-200 hover:text-white hover:bg-white/[0.06]' }}">Overview</a>
-                <a href="{{ route('projects.index') }}" class="px-4 py-3 text-sm font-medium rounded-xl transition-all {{ request()->routeIs('projects.*') ? 'bg-brand-500/15 text-brand-400 font-bold' : 'text-surface-200 hover:text-white hover:bg-white/[0.06]' }}">Projects</a>
-                <a href="{{ route('skills.index') }}" class="px-4 py-3 text-sm font-medium rounded-xl transition-all {{ request()->routeIs('skills.*') ? 'bg-brand-500/15 text-brand-400 font-bold' : 'text-surface-200 hover:text-white hover:bg-white/[0.06]' }}">Tech Stack</a>
+                <a href="{{ route('home') }}#about" class="px-4 py-3 text-sm font-medium rounded-xl transition-all text-surface-200 hover:text-white hover:bg-white/[0.06]">About</a>
                 <a href="{{ route('services.index') }}" class="px-4 py-3 text-sm font-medium rounded-xl transition-all {{ request()->routeIs('services.*') ? 'bg-brand-500/15 text-brand-400 font-bold' : 'text-surface-200 hover:text-white hover:bg-white/[0.06]' }}">Services</a>
+                <a href="{{ route('projects.index') }}" class="px-4 py-3 text-sm font-medium rounded-xl transition-all {{ request()->routeIs('projects.*') ? 'bg-brand-500/15 text-brand-400 font-bold' : 'text-surface-200 hover:text-white hover:bg-white/[0.06]' }}">Projects</a>
+                <a href="{{ route('skills.index') }}" class="px-4 py-3 text-sm font-medium rounded-xl transition-all {{ request()->routeIs('skills.*') ? 'bg-brand-500/15 text-brand-400 font-bold' : 'text-surface-200 hover:text-white hover:bg-white/[0.06]' }}">Skills</a>
                 <a href="{{ route('contact.index') }}" class="px-4 py-3 text-sm font-medium rounded-xl transition-all {{ request()->routeIs('contact.*') ? 'bg-brand-500/15 text-brand-400 font-bold' : 'text-surface-200 hover:text-white hover:bg-white/[0.06]' }}">Contact</a>
                 <div class="mt-4 pt-4 border-t border-white/[0.08]">
                     <a href="{{ route('contact.index') }}" class="btn-primary w-full !text-xs justify-center">Hire Us / Get Quote</a>
@@ -155,31 +195,32 @@
                         <span class="font-display text-base font-bold text-white">Shahzad<span class="text-brand-400">Labs</span></span>
                     </div>
                     <p class="text-xs text-surface-200/50 leading-relaxed">
-                        Engineering scalable web applications, robust RESTful APIs, and modern SaaS platforms with Laravel, PHP, MySQL, and modern JavaScript.
+                        Digital solutions &amp; portfolio brand focused on SEO, WordPress, Web Design, UI/UX, and Full-Stack Web Development — helping businesses grow online.
                     </p>
                 </div>
 
                 {{-- Quick Pages --}}
                 <div>
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Pages</h3>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Navigation</h3>
                     <ul class="space-y-2 text-xs">
                         <li><a href="{{ route('home') }}" class="text-surface-200/60 hover:text-white transition-colors">Overview</a></li>
+                        <li><a href="{{ route('home') }}#about" class="text-surface-200/60 hover:text-white transition-colors">About Me</a></li>
+                        <li><a href="{{ route('services.index') }}" class="text-surface-200/60 hover:text-white transition-colors">Services</a></li>
                         <li><a href="{{ route('projects.index') }}" class="text-surface-200/60 hover:text-white transition-colors">Portfolio Projects</a></li>
-                        <li><a href="{{ route('skills.index') }}" class="text-surface-200/60 hover:text-white transition-colors">Tech Stack & Skills</a></li>
-                        <li><a href="{{ route('services.index') }}" class="text-surface-200/60 hover:text-white transition-colors">Services & Offerings</a></li>
+                        <li><a href="{{ route('skills.index') }}" class="text-surface-200/60 hover:text-white transition-colors">Skills &amp; Tech Stack</a></li>
                         <li><a href="{{ route('contact.index') }}" class="text-surface-200/60 hover:text-white transition-colors">Contact Hub</a></li>
                     </ul>
                 </div>
 
-                {{-- Expertise --}}
+                {{-- Services --}}
                 <div>
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Core Expertise</h3>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Services</h3>
                     <ul class="space-y-2 text-xs text-surface-200/60">
-                        <li>Laravel MVC Framework</li>
-                        <li>High-Performance MySQL</li>
-                        <li>Modern JavaScript & ES6+</li>
-                        <li>Tailwind CSS & Responsive UI</li>
-                        <li>RESTful API Architecture</li>
+                        <li><a href="{{ route('services.index') }}#seo-services" class="hover:text-white transition-colors">Technical &amp; On-Page SEO</a></li>
+                        <li><a href="{{ route('services.index') }}#wordpress-services" class="hover:text-white transition-colors">WordPress Development</a></li>
+                        <li><a href="{{ route('services.index') }}#design-services" class="hover:text-white transition-colors">Web Design &amp; UI/UX</a></li>
+                        <li><a href="{{ route('services.index') }}#webdev-services" class="hover:text-white transition-colors">Full-Stack Web Development</a></li>
+                        <li><a href="{{ route('services.index') }}#webdev-services" class="hover:text-white transition-colors">API &amp; Database Engineering</a></li>
                     </ul>
                 </div>
 

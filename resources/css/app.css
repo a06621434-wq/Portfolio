@@ -14,8 +14,8 @@
     }
 
     ::selection {
-        background-color: rgba(99, 102, 241, 0.3);
-        color: #e0e7ff;
+        background-color: rgba(59, 130, 246, 0.35);
+        color: #eff6ff;
     }
 
     /* Custom scrollbar */
@@ -23,14 +23,14 @@
         width: 6px;
     }
     ::-webkit-scrollbar-track {
-        background: #09090b;
+        background: #050a18;
     }
     ::-webkit-scrollbar-thumb {
-        background: #3f3f46;
+        background: #1e293b;
         border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-        background: #6366f1;
+        background: #3b82f6;
     }
 }
 

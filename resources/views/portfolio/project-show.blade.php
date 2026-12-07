@@ -1,6 +1,37 @@
 @extends('layouts.public')
-@section('title', $project->title . ' — Shahzad Labs Portfolio')
-@section('meta_description', Str::limit($project->description, 150))
+@section('title', $project->title . ' — Case Study | ShahzadLabs')
+@section('meta_title', $project->title . ' — Case Study | ShahzadLabs')
+@section('meta_description', Str::limit(preg_replace('/\s+/', ' ', strip_tags($project->description)), 155))
+@section('og_image', $project->image_url)
+
+@push('schema')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://shahzadlabs.com'],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Projects', 'item' => route('projects.index')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $project->title, 'item' => url()->current()],
+            ],
+        ],
+        [
+            '@type' => 'CreativeWork',
+            'name' => $project->title,
+            'description' => Str::limit(preg_replace('/\s+/', ' ', strip_tags($project->description)), 200),
+            'url' => url()->current(),
+            'creator' => [
+                '@type' => 'Organization',
+                'name' => 'ShahzadLabs',
+                'url' => 'https://shahzadlabs.com',
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
     <article class="pt-32 pb-24">
@@ -243,6 +274,36 @@
                     <p class="text-base text-surface-200/70 leading-relaxed whitespace-pre-line">
                         {{ $project->description }}
                     </p>
+                </section>
+
+                <section class="glass-card p-8">
+                    <h2 class="font-display text-xl font-bold text-white mb-6">Case Study Breakdown</h2>
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <div class="rounded-xl bg-white/[0.02] border border-white/[0.06] p-5">
+                            <h3 class="font-display text-sm font-bold text-brand-300 uppercase tracking-wider mb-2">Problem &amp; Solution</h3>
+                            <p class="text-xs sm:text-sm text-surface-200/65 leading-relaxed">
+                                Designed and engineered to streamline manual workflows into an intuitive, structured digital experience using {{ implode(', ', array_slice($project->tech_stack ?? ['modern web technologies'], 0, 4)) }}.
+                            </p>
+                        </div>
+                        <div class="rounded-xl bg-white/[0.02] border border-white/[0.06] p-5">
+                            <h3 class="font-display text-sm font-bold text-accent-300 uppercase tracking-wider mb-2">Design &amp; UI/UX Approach</h3>
+                            <p class="text-xs sm:text-sm text-surface-200/65 leading-relaxed">
+                                Mobile-first responsive layouts, clear visual hierarchy, and accessible user flows focused on reducing friction and improving task completion.
+                            </p>
+                        </div>
+                        <div class="rounded-xl bg-white/[0.02] border border-white/[0.06] p-5">
+                            <h3 class="font-display text-sm font-bold text-sky-300 uppercase tracking-wider mb-2">SEO &amp; Performance Work</h3>
+                            <p class="text-xs sm:text-sm text-surface-200/65 leading-relaxed">
+                                Semantic HTML structure, clean URL routing, optimized asset loading, and fast server-side rendering for search engine crawlability.
+                            </p>
+                        </div>
+                        <div class="rounded-xl bg-white/[0.02] border border-white/[0.06] p-5">
+                            <h3 class="font-display text-sm font-bold text-indigo-300 uppercase tracking-wider mb-2">Contribution &amp; Delivery</h3>
+                            <p class="text-xs sm:text-sm text-surface-200/65 leading-relaxed">
+                                End-to-end architecture, UI implementation, database modeling, and production deployment under the {{ strtoupper($project->category) }} category.
+                            </p>
+                        </div>
+                    </div>
                 </section>
 
                 <section class="glass-card p-8">
