@@ -99,6 +99,43 @@ class DatabaseSeeder extends Seeder
                 ],
             ]);
         }
+
+        // ── OmniInvoice SaaS (Billing & Invoicing Engine) ───────────
+        $omniInvoice = Project::updateOrCreate(
+            ['slug' => 'omni-invoice'],
+            [
+                'title'       => 'OmniInvoice — Multi-Tenant Automated Billing & Invoicing SaaS',
+                'description' => "Project Description: OmniInvoice SaaS\n\n📌 Project Overview:\nOmniInvoice is a modern, high-performance multi-tenant invoicing and automated billing platform engineered with Laravel 11, DomPDF, Alpine.js, and Tailwind CSS. Built to eliminate manual billing friction for agencies, freelancers, and growing enterprise teams.\n\n⚡ Key Architecture and Features:\n• Automated A4 PDF Generation: Server-side vector-perfect PDF compilation with multi-currency formatting and QR tracking.\n• Interactive Line-Item Builder: Real-time dynamic calculation of subtotal, tiered tax, and percentage discounts using Alpine.js.\n• Public Secure Payment Links: Shareable unauthenticated UUID client portal (/pay/{uuid}) allowing frictionless invoice approvals and online payments.\n• Comprehensive Ledger & Payments: Partial payments tracking, transaction history audit, and automated status transitions (Draft -> Sent -> Partial -> Paid -> Overdue).\n• Financial KPI Analytics: Executive dashboard featuring monthly revenue trends, outstanding balances, and client debt ratios via Chart.js.",
+                'image'       => 'images/projects/omni-invoice.jpg',
+                'tech_stack'  => ['Laravel 11', 'PHP 8.3', 'MySQL', 'Tailwind CSS', 'Alpine.js', 'DomPDF', 'Chart.js'],
+                'live_url'    => 'https://invoice.shahzadlabs.com',
+                'github_url'  => 'https://github.com/a06621434-wq/omni-invoice',
+                'category'    => 'saas',
+                'metric'      => 'Automated Billing & A4 PDF Engine',
+                'order'       => 3,
+                'is_featured' => true,
+            ]
+        );
+
+        if ($omniInvoice->galleryImages()->count() === 0) {
+            $omniInvoice->galleryImages()->createMany([
+                [
+                    'image'   => 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&auto=format&fit=crop&q=80',
+                    'caption' => 'OmniInvoice Executive Financial Analytics & Cashflow Dashboard',
+                    'order'   => 1,
+                ],
+                [
+                    'image'   => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=80',
+                    'caption' => 'Real-time Interactive Line-Item Invoicing Builder',
+                    'order'   => 2,
+                ],
+                [
+                    'image'   => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop&q=80',
+                    'caption' => 'A4 Vector PDF Generation & Multi-Currency Ledger Tracking',
+                    'order'   => 3,
+                ],
+            ]);
+        }
         // ── Technical Skills & Stack ─────────────────────────────────
         $skills = [
             // Backend

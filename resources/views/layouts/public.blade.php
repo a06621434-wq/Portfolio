@@ -6,8 +6,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     {{-- Dynamic SEO Tags --}}
-    <title>@yield('title', 'Shahzad Labs — Engineering Scalable Web Applications & Digital Experiences')</title>
-    <meta name="description" content="@yield('meta_description', 'Shahzad Labs is a premier web engineering studio specializing in Laravel, PHP, MySQL, and modern JavaScript. We build high-performance web applications and scalable SaaS platforms.')">
+    <title>@yield('title', 'ShahzadLabs')</title>
+    <meta name="title" content="@yield('meta_title', 'ShahzadLabs')">
+    <meta name="application-name" content="ShahzadLabs">
+    <meta name="description" content="@yield('meta_description', 'ShahzadLabs is a premier web engineering studio specializing in Laravel, PHP, MySQL, and modern JavaScript. We build high-performance web applications and scalable SaaS platforms.')">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta name="robots" content="index, follow">
 
@@ -23,9 +25,9 @@
     {{-- OpenGraph Tags --}}
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('title', 'Shahzad Labs — Scalable Web Applications')">
+    <meta property="og:title" content="@yield('title', 'ShahzadLabs')">
     <meta property="og:description" content="@yield('meta_description', 'Specializing in Laravel, PHP, MySQL, and modern JavaScript.')">
-    <meta property="og:site_name" content="Shahzad Labs">
+    <meta property="og:site_name" content="ShahzadLabs">
 
     {{-- Structured Data --}}
     @verbatim
@@ -33,7 +35,7 @@
     {
         "@context": "https://schema.org",
         "@type": ["ProfessionalService", "Organization"],
-        "name": "Shahzad Labs",
+        "name": "ShahzadLabs",
         "url": "https://shahzadlabs.com",
         "email": "alikhore12@gmail.com",
         "description": "Professional web development studio specializing in Laravel, PHP, MySQL, and modern JavaScript.",
@@ -213,7 +215,7 @@
 
             {{-- Bottom copyright --}}
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-surface-200/40">
-                <p>&copy; {{ date('Y') }} Shahzad Labs (shahzadlabs.com). All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} ShahzadLabs (shahzadlabs.com). All rights reserved.</p>
                 <div class="flex items-center gap-4">
                     <a href="{{ route('sitemap') }}" class="hover:text-surface-200/70 transition-colors">Sitemap XML</a>
                     <span>&bull;</span>
